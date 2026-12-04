@@ -48,23 +48,17 @@ export function Header() {
           className="group flex min-w-0 items-center gap-3"
           onClick={() => setOpen(false)}
         >
-          <span
+          <Image
+            src="/labfeno-simbolo.svg"
+            alt="LabFeno"
+            width={194}
+            height={112}
+            priority
             className={cn(
-              "relative flex size-12 shrink-0 items-center justify-center overflow-hidden border transition-colors",
-              scrolled
-                ? "border-[#a8843f]/40 bg-white"
-                : "border-white/35 bg-black/20"
+              "h-10 w-auto shrink-0 transition-[filter]",
+              !scrolled && "brightness-0 invert"
             )}
-          >
-            <Image
-              src="/lab_feno_logo.jpg"
-              alt="LabFeno"
-              width={90}
-              height={50}
-              priority
-              className="h-auto w-11 object-contain"
-            />
-          </span>
+          />
           <span className="min-w-0">
             <span className="block font-heading text-sm font-semibold tracking-[0.18em]">
               LABFENO

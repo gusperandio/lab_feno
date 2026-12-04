@@ -33,6 +33,7 @@ type Member = {
   note?: string
   bio?: string
   fullBio?: string
+  lattes?: string
 }
 
 type SectionProps = {
@@ -91,6 +92,11 @@ const partnershipLinks = [
     label: "Anpof",
     href: "http://anpof.org/portal/index.php/en/gt-fenomenologia/category-items/36-fenomenologia-gt/253-participantes",
   },
+  {
+    title: "Grupo de pesquisa certificado",
+    label: "CNPq",
+    href: "http://dgp.cnpq.br/dgp/espelhogrupo/13546",
+  },
 ]
 
 const coordinators: Member[] = [
@@ -98,6 +104,7 @@ const coordinators: Member[] = [
     name: "Adriano Furtado Holanda",
     role: "Coordenador",
     note: "Professor, pesquisador e orientador da UFPR",
+    lattes: "http://lattes.cnpq.br/7344227427939366",
     bio: "Graduado em Psicologia, mestre em Psicologia Clínica e doutor em Psicologia. Atua em fenomenologia, psicoterapia, psicologia da religião, história da psicologia, processos de saúde/doença e saúde mental.",
     fullBio:
       "Graduado em Psicologia (1987), Mestrado em Psicologia Clínica pela Universidade de Brasília (1993) e Doutorado em Psicologia pela PUC-Campinas (2002). Professor Associado do Departamento de Psicologia, Orientador de Mestrado e Doutorado nos Programas de Pós-Graduação de Psicologia e de Educação na Universidade Federal do Paraná. Editor Chefe das revistas Phenomenology, Humanities and Sciences, Editor da Revista da Abordagem Gestáltica; e Editor Associado da revista Interação em Psicologia (UFPR). Coordenador do Laboratório de Fenomenologia e Subjetividade (LabFeno-UFPR). Coordenador (2016-2020) e Vice-Coordenador (2020-2024) do Grupo de Trabalho Fenomenologia, Saúde e Processos Psicológicos (Associação Nacional de Pesquisa e Pós-graduação em Psicologia, ANPEPP) e membro do Grupo de Trabalho de Fenomenologia (ANPOF). Tem experiência na área de Psicologia, atuando principalmente nos seguintes temas: Fenomenologia, Fenomenologia Husserliana, Psicoterapias, Abordagens Fenomenológicas e Existenciais, Psicologia da Religião, História da Psicologia e Pesquisa Fenomenológica, Psicologia Clínica, Processos de Saúde/Doença, Psicopatologia e Saúde Mental.",
@@ -106,6 +113,7 @@ const coordinators: Member[] = [
     name: "Carlos Serbena",
     role: "Vice-Coordenador",
     note: "Professor adjunto da UFPR",
+    lattes: "http://lattes.cnpq.br/5371596836420650",
     bio: "Graduado em Engenharia Elétrica e Psicologia, mestre em Psicologia e doutor interdisciplinar em Ciências Humanas. Pesquisa epistemologia da psicologia, imaginário, arquétipo, mito e ideologia.",
     fullBio:
       "Possui graduação em Engenharia Elétrica pela Universidade Federal do Paraná (1989), graduação em Psicologia pela Universidade Federal do Paraná (1994), mestrado em Psicologia pela Universidade Federal de Santa Catarina (1999) e doutorado interdisciplinar em Ciências Humanas pela Universidade Federal de Santa Catarina (2006). Foi suplente da chefia do Departamento de Psicologia da UFPR e vice-coordenador do Programa de Pós-graduação em Psicologia da UFPR. Tem experiência na área de Psicologia, com ênfase em Psicologia Analítica, atuando principalmente nos seguintes temas: grupo vivencial de sonhos na Psicologia Analítica; relações entre Fenomenologia, Psicologia Analítica e Psicopatologia; cultura e grupos em Psicologia Analítica. Atualmente é professor associado da Universidade Federal do Paraná, professor permanente do Programa de Pós-Graduação (mestrado e doutorado) em Psicologia da UFPR e coordenador do GT Epistemologia e interfaces da Psicologia Analítica na ANPEPP.",
@@ -113,14 +121,6 @@ const coordinators: Member[] = [
 ]
 
 const memberGroups = [
-  {
-    title: "Secretaria",
-    members: [
-      { name: "Mariana Puchivailo", role: "Primeira Secretária" },
-      { name: "Camila Mühl", role: "Segunda Secretária" },
-      { name: "Fabiane Villatore Orengo", role: "Tesoureira" },
-    ],
-  },
   {
     title: "Doutorandos",
     members: [
@@ -138,9 +138,12 @@ const memberGroups = [
       { name: "Gabriela Antunes Soares", role: "PPG-Psicologia" },
       { name: "Jeniffer Antunes Prestes", role: "PPG-Educação" },
       { name: "Leonan Ferrari Felipin", role: "PPG-Educação" },
-      { name: "Letícia Joana Jardim", role: "PPG-Psicologia" },
       { name: "Luciana Maísa da Silva Sydor", role: "PPG-Psicologia" },
     ],
+  },
+  {
+    title: "Graduandos",
+    members: [{ name: "Pedro Vanni", role: "Psicologia, UFPR" }],
   },
 ]
 
@@ -163,6 +166,7 @@ const alumniGroups = [
       "Karine Costa Lima Pereira",
       "Karoline Stoltz Schleder",
       "Lázaro Castro Silva Nascimento",
+      "Letícia Joana Jardim",
       "Maitê Fernanda Johnson",
       "Marcella Balbino Stenico",
       "Marcelo Costa Benatto",
@@ -191,14 +195,13 @@ const alumniGroups = [
     ],
   },
   {
-    title: "Outros membros",
+    title: "Colaboradores",
     members: [
+      "Adriana Patrícia Egg-Serra",
       "André Fukuda Maeji",
       "Mariana Vieira Pajaro",
       "Pablo Ferrer Rodrigues",
       "Renato Henriques da Silva",
-      "Adriana Patrícia Egg Serra",
-      "Pedro Vanni",
     ],
   },
 ]
@@ -214,6 +217,42 @@ const bibliographyThemes = [
   "Pesquisa Qualitativa e Fenomenológica",
   "Psicologia, Religião e Espiritualidade",
   "Saúde Mental e Psicopatologia",
+]
+
+const publicationCounts = [
+  { value: "107", label: "artigos" },
+  { value: "23", label: "livros" },
+  { value: "64", label: "capítulos" },
+  { value: "33", label: "traduções de Husserl em português" },
+  { value: "13", label: "anais" },
+]
+
+const publicationsHref = "https://labfeno.com.br/publicacoes/"
+
+const books = [
+  "Holanda, Nascimento & Braga (orgs.) (2024). Fenomenologia, Filosofias e Saúde. Iel Imo Editora.",
+  "Holanda & Nascimento (orgs.) (2024). Diálogos interdisciplinares em fenomenologia e pesquisa. Editora Fi.",
+  "Nascimento & Holanda (orgs.) (2023). Fenomenologia, Educação e Saúde: Reflexões e Pesquisas. Editora Fi.",
+  "Holanda (org.) (2022). Espiritualidade, Religiosidade, Psicologia e Saúde: Diálogos e Pesquisas. Editora Fi.",
+  "Holanda (org.) (2022). Perspectives on Phenomenological Psychology: Brazilian Experiences. Editora Fi.",
+  "Muller & Holanda (2022). Fenomenologia: Ortega y Gasset. Fenomenologia do Quixote. Juruá.",
+  "Holanda & Nascimento (2021). Diversidade do Humano: Diálogos Transversais em Psicologia e Fenomenologia. CRV.",
+  "Holanda, Ferro & Benatto (2020). Acompanhamento Terapêutico – Clínica, Desenvolvimento e Aprimoramento. Juruá.",
+  "Bello, Peretti, Holanda & Parise (orgs.) (2020). Masculino e Feminino na Fenomenologia de Edith Stein. Juruá.",
+  "Andrade & Holanda (2019). Sentidos da Psicoterapia. Teoria e Prática da Gestalt-terapia. Juruá.",
+  "Faria & Holanda (orgs.) (2017). Saúde Mental, Sofrimento e Cuidado. Fenomenologia do Adoecer e do Cuidar. Juruá.",
+  "Cardoso & Holanda (orgs.) (2016). Psicanálise e Fenomenologia – Estudos e Pesquisas Clínicas. Juruá.",
+  "Lima & Holanda (2015). Psiquiatria e Espiritismo: A História do Hospital Bom Retiro. Factum.",
+  "Holanda (2014). Fenomenologia e Humanismo. Reflexões Necessárias. Juruá.",
+  "Holanda (org.) (2012). O Campo das Psicoterapias. Reflexões Atuais. Juruá.",
+  "Peixoto & Holanda (orgs.) (2011). Fenomenologia do Cuidado e do Cuidar. Juruá.",
+  "Suassuna & Holanda (2009). Histórias da Gestalt-Terapia no Brasil – Um estudo Historiográfico. Juruá.",
+  "Gobbi, Missel, Justo & Holanda (orgs.) (2005). Vocabulário e Noções Básicas da Abordagem Centrada na Pessoa. Vetor.",
+  "Holanda & Faria (orgs.) (2005). Gestalt-Terapia e Contemporaneidade. Livro Pleno.",
+  "Holanda (2004). Psicologia, Religiosidade e Fenomenologia. Átomo.",
+  "Holanda & Bruns (orgs.) (2003). Psicologia e Fenomenologia: Reflexões e Perspectivas. Alínea.",
+  "Costa, Holanda, Martins & Tafuri (orgs.) (2003). Ética, Linguagem e Sofrimento. Positiva/Abrafipp.",
+  "Holanda (1998). Diálogo e Psicoterapia. Correlações entre Carl Rogers e Martin Buber. Lemos Editorial.",
 ]
 
 const graduationCourses = [
@@ -318,7 +357,7 @@ const events = [
   },
   {
     year: "2016",
-    title: "IV Congresso Sul-Brasileiro de Fenomenologia",
+    title: "V Congresso Sul-Brasileiro de Fenomenologia",
     theme: "Fenomenologia, Psicologia e Ciências Humanas",
     date: "10 a 12 de novembro",
     place: "FAE-Curitiba, PR",
@@ -344,9 +383,52 @@ const events = [
     note: "Anais III CBPF & I CIFE",
   },
   {
+    year: "2018",
+    title: "I Seminário de História da Psicologia",
+    date: "21 de março",
+    place: "Auditório do Setor de Ciências da Saúde, HC-UFPR, Curitiba, PR",
+  },
+  {
+    year: "2018",
+    title: "V Seminário de Pesquisas do LabFeno",
+    theme: "Crítica ao naturalismo e teleologia na fenomenologia de Husserl",
+    date: "22 de novembro",
+    place: "Sala 201, Prédio Histórico UFPR, Curitiba, PR",
+  },
+  {
     year: "2019",
     title:
-      "II Congresso Internacional de Fenomenologia & Psicologia / V Congresso Brasileiro de Psicologia & Fenomenologia / VI Congresso Sul-Brasileiro de Fenomenologia",
+      "II Congresso Internacional de Fenomenologia & Psicologia / IV Congresso Brasileiro de Psicologia & Fenomenologia / VI Congresso Sul-Brasileiro de Fenomenologia",
+    theme: "Fenômenos Psicológicos e Saúde",
+    place: "Curitiba, PR",
+    href: "http://cbpfcuritiba.com.br",
+  },
+  {
+    year: "2021",
+    title:
+      "III Congresso Internacional de Fenomenologia & Psicologia / V Congresso Brasileiro de Psicologia & Fenomenologia",
+    theme: "Afetividade, Humanidade e Intersubjetividade",
+    date: "20 a 23 de julho",
+    place: "Online",
+    href: "https://www.even3.com.br/e/cifp2021-88058",
+  },
+  {
+    year: "2024",
+    title:
+      "IV Congresso Internacional de Fenomenologia & Psicologia / VI Congresso Brasileiro de Psicologia & Fenomenologia",
+    theme: "Fenomenologia, Humanidades e Ciências",
+    date: "08 a 11 de julho",
+    place: "PUCPR, Curitiba, PR",
+    href: "https://www.even3.com.br/e/cifp2024-438593",
+  },
+  {
+    year: "2026",
+    title:
+      "V Congresso Internacional de Fenomenologia & Psicologia / VII Congresso Brasileiro de Psicologia & Fenomenologia",
+    theme: "Corpo, Território e Fronteiras",
+    date: "22 a 24 de julho",
+    place: "FAE Centro Universitário e PUCPR, Curitiba, PR",
+    href: "https://www.even3.com.br/vcifp-671592/",
   },
 ]
 
@@ -874,7 +956,13 @@ function CoordinatorCard({ member, index }: { member: Member; index: number }) {
               variant="ghost"
               className="rounded-full text-[#31594f]"
             >
-              <a href="#contato">Solicitar Lattes</a>
+              <a
+                href={member.lattes ?? "#contato"}
+                target={member.lattes ? "_blank" : undefined}
+                rel="noreferrer"
+              >
+                Currículo Lattes
+              </a>
             </Button>
           </div>
         </div>
@@ -1214,8 +1302,9 @@ export default function Page() {
                 </p>
               </div>
               <p className="mt-8 leading-7 text-[#f4e6ca]">
-                As reuniões são abertas ao público e atualmente acontecem
-                presencialmente no Departamento de Psicologia.
+                As reuniões são abertas a estudantes, profissionais e
+                interessados, sem inscrição: basta aparecer. Atualmente
+                acontecem somente de forma presencial.
               </p>
             </div>
           </Reveal>
@@ -1298,9 +1387,27 @@ export default function Page() {
               <h3 className="font-antique text-3xl">Eixos bibliográficos</h3>
               <p className="mt-5 leading-8 text-[#5d4a36]">
                 A bibliografia do LabFeno reúne artigos, livros, capítulos,
-                anais, traduções, teses e dissertações. A organização abaixo
-                prepara a interface para filtros e arquivos completos.
+                anais, traduções, teses e dissertações, com texto completo
+                quando disponível.
               </p>
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {publicationCounts.map((item) => (
+                  <div key={item.label} className="border border-[#d9c9a5] p-4">
+                    <span className="block font-heading text-2xl text-[#7a2e2e]">
+                      {item.value}
+                    </span>
+                    <span className="text-sm text-[#5d4a36]">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+              <Button
+                asChild
+                className="mt-8 rounded-full bg-[#31594f] text-white"
+              >
+                <a href={publicationsHref} target="_blank" rel="noreferrer">
+                  Ver lista completa <ExternalLink className="size-4" />
+                </a>
+              </Button>
             </div>
           </Reveal>
 
@@ -1319,6 +1426,19 @@ export default function Page() {
             ))}
           </div>
         </div>
+
+        <Reveal>
+          <section className="mt-6 border border-[#d9c9a5] bg-[#fbf8ef]/80 p-8">
+            <h3 className="font-antique text-3xl">Livros</h3>
+            <ul className="mt-6 grid max-h-[420px] gap-x-8 overflow-y-auto pr-2 text-sm leading-6 text-[#4b3a2a] md:grid-cols-2">
+              {books.map((book) => (
+                <li key={book} className="border-b border-[#d9c9a5]/70 py-3">
+                  {book}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
       </Section>
 
       <Section
@@ -1656,7 +1776,8 @@ export default function Page() {
                   <h3 className="font-antique text-3xl">Endereço</h3>
                   <p className="mt-3 leading-7 text-[#eadfca]">
                     Universidade Federal do Paraná, Prédio Histórico, sala 113,
-                    Departamento de Psicologia.
+                    Departamento de Psicologia. Praça Santos Andrade, 50,
+                    Centro, Curitiba (PR).
                   </p>
                 </div>
                 <div>
@@ -1720,11 +1841,11 @@ export default function Page() {
         <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Image
-              src="/lab_feno_logo.jpg"
+              src="/labfeno-simbolo.svg"
               alt="LabFeno"
-              width={90}
-              height={50}
-              className="h-auto w-16 bg-white p-1"
+              width={194}
+              height={112}
+              className="h-10 w-auto brightness-0 invert"
             />
             <div>
               <p className="font-heading text-sm font-semibold tracking-[0.18em]">
